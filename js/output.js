@@ -44,20 +44,20 @@ var dmax = 2e3;
 var d_vec = logspace(dmin, dmax, 225);
 
 // Define color scheme.
-var colors = ["#2525C6", "#16887A", "#222222", "#FF0083"];
-var lcolors = ["", "rgba(18, 100, 178, 0.03)", "", "rgba(178, 50, 90, 0.03)"]
+// Series colours come from CSS variables, so the plot follows the light/dark theme.
+var colors = ["", "var(--s-num)", "", "var(--s-mass)"];
+var lcolors = ["", "color-mix(in srgb, var(--s-num) 7%, transparent)", "", "color-mix(in srgb, var(--s-mass) 7%, transparent)"]
 
-var $container = $('#my_dataviz'),
-    width_a = 0.98 * Math.min($container.width(), 1000),
-    height_a = $container.height()
+var container = document.getElementById('my_dataviz'),
+    width_a = Math.max(Math.min(container.clientWidth, 1000), 320)
 
 
 // set the dimensions and margins of the graph
 var margin = {
-        top: 0,
-        right: 15,
+        top: 4,
+        right: 18,
         bottom: 150,
-        left: 4
+        left: 18
     },
     width = width_a - margin.left - margin.right,
     height = 300 - margin.top - margin.bottom;
@@ -65,8 +65,8 @@ var margin = {
 // append the svg object to the body of the page
 var svg = d3.select("#my_dataviz")
     .append("svg")
-    .attr("width", width + margin.left + margin.right)
-    .attr("height", height + margin.top + margin.bottom)
+    .attr("viewBox", "0 0 " + (width + margin.left + margin.right) + " " + (height + margin.top + margin.bottom))
+    .attr("preserveAspectRatio", "xMidYMid meet")
     .append("g")
     .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
@@ -165,9 +165,9 @@ svg.append('path')
             return y(d.n)
         })
         .y0(0))
-    .attr('stroke', colors[1])
+    .style('stroke', colors[1])
     .attr("stroke-width", 1.5)
-    .attr('fill', lcolors[1]);
+    .style('fill', lcolors[1]);
 svg.append('path')
     .datum(data)
     .attr("id", "area-m")
@@ -179,9 +179,9 @@ svg.append('path')
             return y(d.m)
         })
         .y0(0))
-    .attr('stroke', colors[3])
+    .style('stroke', colors[3])
     .attr("stroke-width", 1.5)
-    .attr('fill', lcolors[3]);
+    .style('fill', lcolors[3]);
 
 var xValues = [5, 10, 20, 50, 100, 200, 500, 1000, 2000]
 var xAxis = svg.append("g")
@@ -241,9 +241,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height;
     })
-    .attr('fill', colors[3])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[3])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "mmd-circ")
 svg.append("circle")
     .attr("r", 4)
@@ -253,9 +253,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height;
     })
-    .attr('fill', colors[1])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[1])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "cmd-circ")
 
 svg.append("circle")
@@ -266,9 +266,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height + 55;
     })
-    .attr('fill', colors[3])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[3])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "mmad-circ")
 
 svg.append("circle")
@@ -279,9 +279,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height + 55;
     })
-    .attr('fill', colors[1])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[1])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "cmad-circ")
 svg.append("circle")
     .attr("r", 4)
@@ -291,9 +291,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height + 110;
     })
-    .attr('fill', colors[3])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[3])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "mmm-circ")
 svg.append("circle")
     .attr("r", 4)
@@ -303,9 +303,9 @@ svg.append("circle")
     .attr("cy", function (d) {
         return height + 110;
     })
-    .attr('fill', colors[1])
-    .attr('stroke', "black")
-    .attr("stroke-width", 0.5)
+    .style('fill', colors[1])
+    .style('stroke', "var(--tile)")
+    .attr("stroke-width", 1.5)
     .attr("id", "cmm-circ")
 
 var plotter = function (dg, mg, sg, prop) {
