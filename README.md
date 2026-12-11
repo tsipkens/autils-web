@@ -2,6 +2,6 @@
 
 (***A***erosol ***Util***itie***s*** as a web app)
 
- An opne source web app designed to compute and convert aerosol properties.
+Archived open source web app designed to compute and convert aerosol properties.
 
-Web app is available at https://tsipkens.github.io/autils-web. 
+The web app has moved to the main "autils" repository, with the app available at https://tsipkens.github.io/autils. 
